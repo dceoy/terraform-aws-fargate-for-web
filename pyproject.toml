@@ -37,6 +37,12 @@ override-dependencies = [
   "wcmatch==13.0.2",
 ]
 
+# pillow 13.0.0 (GHSA-rr9w-vmjp-9cg9 / CVE-2026-137940) has no fixed release
+# as of 2026-12-23; this finding is accepted by owner decision.
+# ignore-until-fixed re-reports automatically once a fix ships.
+[tool.uv.audit]
+ignore-until-fixed = ["GHSA-rr9w-vmjp-9cg9"]
+
 [tool.uv.build-backend]
 source-include = ["src/**", "pyproject.toml", "README.md"]
 source-exclude = ["tests/**"]
